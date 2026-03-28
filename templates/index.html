@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hate Speech Detection</title>
+</head>
+<body>
+    <h1>Hate Speech Detection</h1>
+    <form method="POST">
+        <label for="text">Enter Text:</label><br>
+        <textarea id="text" name="text" rows="4" cols="50" required></textarea><br><br>
+        <button type="submit">Analyze</button>
+    </form>
+    {% if result %}
+        <h2>Prediction Result:</h2>
+        <!-- <p><strong>Predicted Class:</strong> {{ result['Predicted Class'] }}</p> -->
+        <p><strong>Prediction Probabilities:</strong></p>
+        <ul>
+            <li>Netural: {{ result['Prediction Probability'][0] }}</li>
+            <li>Offensive Language: {{ result['Prediction Probability'][1] }}</li>
+            <li>Hate Speech: {{ result['Prediction Probability'][2] }}</li>
+
+        </ul>
+    {% endif %}
+</body>
+</html>
